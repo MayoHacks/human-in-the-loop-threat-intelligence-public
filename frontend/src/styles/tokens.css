@@ -1,0 +1,221 @@
+/* Plain CSS only (ADR-0018 D18) -- no Tailwind, no CSS Modules, no
+   component framework. Professional, restrained, accessible, neutral
+   analyst-workbench look. No targeting/weapons/crosshair/map visual
+   treatment anywhere (ADR-0018 D16).
+
+   Tokens for two themes (docs/phase-15/design-spec.md, section 2). Light is the default when the
+   system states no preference; the system setting wins unless the visitor picked a theme with the
+   header control, which sets `data-theme` on <html> (see useTheme.ts). The dark values appear twice
+   on purpose, once under the media query (System) and once under `data-theme="dark"` (explicit):
+   src/styles/tokens.test.ts checks both blocks match and that every text and interface pair meets
+   4.5:1 and 3:1 in both themes. Tier colors are for risk tiers only; `--human` is for human-decision
+   elements only. */
+
+/* Fonts: self-hosted SIL OFL 1.1 files (license text beside each family under src/assets/fonts),
+   same origin, never a CDN. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/inter/inter-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/inter/inter-latin-600-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/jetbrains-mono/jetbrains-mono-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/space-grotesk/space-grotesk-latin-500-normal.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f2f4f6;
+  --surface: #ffffff;
+  --surface-2: #e9edf1;
+  --border: #d3d9df;
+  --border-strong: #6e7782;
+  --text: #14181c;
+  --muted: #47505a;
+  --accent: #1d4fd7;
+  --accent-ink: #ffffff;
+  --accent-weak: #dfe8ff;
+  --focus: #1a3fa8;
+  --banner-bg: #e4e8ec;
+  --banner-border: #aab2bb;
+  --banner-text: #2a3138;
+  --header-bg: #ffffff;
+  --header-title: #14181c;
+  --human: #5a36c9;
+  --low-bg: #e3f4ea;
+  --low-bd: #1f7a45;
+  --low-tx: #1a6a3c;
+  --mod-bg: #fbf0cf;
+  --mod-bd: #9a7400;
+  --mod-tx: #6e5200;
+  --high-bg: #fbe5d2;
+  --high-bd: #b45a0c;
+  --high-tx: #86420a;
+  --crit-bg: #fde7e6;
+  --crit-bd: #b3261e;
+  --crit-tx: #8f1d17;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #111315;
+    --surface: #181b1e;
+    --surface-2: #20242a;
+    --border: #2d3238;
+    --border-strong: #7a828d;
+    --text: #e9ebee;
+    --muted: #a4abb4;
+    --accent: #6c9bff;
+    --accent-ink: #0a0f1f;
+    --accent-weak: #16244a;
+    --focus: #a9c4ff;
+    --banner-bg: #0b0d0f;
+    --banner-border: #2d3238;
+    --banner-text: #c6cbd2;
+    --header-bg: #14171a;
+    --header-title: #e9ebee;
+    --human: #c9b0ff;
+    --low-bg: #10291b;
+    --low-bd: #3fae6a;
+    --low-tx: #7fe0a4;
+    --mod-bg: #2b2309;
+    --mod-bd: #c29a1f;
+    --mod-tx: #f2c94c;
+    --high-bg: #321a0b;
+    --high-bd: #e0782a;
+    --high-tx: #ffab69;
+    --crit-bg: #35120f;
+    --crit-bd: #ef5b52;
+    --crit-tx: #ff9d96;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111315;
+  --surface: #181b1e;
+  --surface-2: #20242a;
+  --border: #2d3238;
+  --border-strong: #7a828d;
+  --text: #e9ebee;
+  --muted: #a4abb4;
+  --accent: #6c9bff;
+  --accent-ink: #0a0f1f;
+  --accent-weak: #16244a;
+  --focus: #a9c4ff;
+  --banner-bg: #0b0d0f;
+  --banner-border: #2d3238;
+  --banner-text: #c6cbd2;
+  --header-bg: #14171a;
+  --header-title: #e9ebee;
+  --human: #c9b0ff;
+  --low-bg: #10291b;
+  --low-bd: #3fae6a;
+  --low-tx: #7fe0a4;
+  --mod-bg: #2b2309;
+  --mod-bd: #c29a1f;
+  --mod-tx: #f2c94c;
+  --high-bg: #321a0b;
+  --high-bd: #e0782a;
+  --high-tx: #ffab69;
+  --crit-bg: #35120f;
+  --crit-bd: #ef5b52;
+  --crit-tx: #ff9d96;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f2f4f6;
+  --surface: #ffffff;
+  --surface-2: #e9edf1;
+  --border: #d3d9df;
+  --border-strong: #6e7782;
+  --text: #14181c;
+  --muted: #47505a;
+  --accent: #1d4fd7;
+  --accent-ink: #ffffff;
+  --accent-weak: #dfe8ff;
+  --focus: #1a3fa8;
+  --banner-bg: #e4e8ec;
+  --banner-border: #aab2bb;
+  --banner-text: #2a3138;
+  --header-bg: #ffffff;
+  --header-title: #14181c;
+  --human: #5a36c9;
+  --low-bg: #e3f4ea;
+  --low-bd: #1f7a45;
+  --low-tx: #1a6a3c;
+  --mod-bg: #fbf0cf;
+  --mod-bd: #9a7400;
+  --mod-tx: #6e5200;
+  --high-bg: #fbe5d2;
+  --high-bd: #b45a0c;
+  --high-tx: #86420a;
+  --crit-bg: #fde7e6;
+  --crit-bd: #b3261e;
+  --crit-tx: #8f1d17;
+}
+
+:root {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: "Space Grotesk", var(--font-sans);
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --t-fast: 150ms;
+  --t-med: 250ms;
+  --radius: 0.25rem;
+  --radius-sm: 0.1875rem;
+  --radius-badge: 0.125rem;
+}
+
+/* Legacy names. The queue, detail, and form styles (15I and 15J restyle them) still read these, so
+   they follow the active theme in the meantime. Remove an alias when nothing reads it. */
+:root {
+  --font-family: var(--font-sans);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-text-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-focus: var(--focus);
+  --color-banner-bg: var(--surface-2);
+  --color-banner-border: var(--border-strong);
+  --color-status-ok-bg: var(--low-bg);
+  --color-status-ok-border: var(--low-bd);
+  --color-status-error-bg: var(--crit-bg);
+  --color-status-error-border: var(--crit-bd);
+  --color-status-loading-bg: var(--surface-2);
+  --color-status-loading-border: var(--muted);
+}

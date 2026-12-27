@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Synthetic-data, research/capstone, non-operational dashboard for a human-in-the-loop threat-intelligence prototype. No real-world targeting or decision authority."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <title>Synthetic Threat Intelligence Research Dashboard</title>
+    <script>
+      // Apply a stored theme choice before first paint so there is no flash. Must stay in step
+      // with src/hooks/useTheme.ts (same key, same values). Storage can be unavailable.
+      (function () {
+        try {
+          var choice = window.localStorage.getItem("theme-choice");
+          if (choice === "light" || choice === "dark") {
+            document.documentElement.setAttribute("data-theme", choice);
+          }
+        } catch (error) {
+          // Follow the system setting.
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

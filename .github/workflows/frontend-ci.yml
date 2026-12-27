@@ -1,0 +1,79 @@
+name: frontend-ci
+
+# Usage note (2026-12-14): GitHub Actions minutes are limited, so the slow steps run when the
+# frontend (or this workflow) changes, on demand, and once a week. The weekly run keeps the
+# dependency audit honest: a new advisory against a package we already use would otherwise appear
+# only when someone next touches the frontend. A newer push to the same pull request cancels the
+# older run.
+on:
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: frontend-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      # main requires this check, and a workflow that never starts never reports it, so the pull request
+      # stays blocked. So it always starts, and this step decides whether the slow steps are needed. If
+      # the step cannot tell, it runs them; if it fails, the check fails.
+      - name: Decide whether the frontend check is needed
+        id: changes
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          run=true
+          if [ -n "$PR" ]; then
+            files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" \
+              --jq '.[] | .filename, (.previous_filename // empty)')
+            if [ -n "$files" ] && ! grep -qE '^frontend/|^\.github/workflows/frontend-ci\.yml$' <<<"$files"; then run=false; fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.changes.outputs.run == 'true'
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        if: steps.changes.outputs.run == 'true'
+        with:
+          node-version: "24.22.0"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        if: steps.changes.outputs.run == 'true'
+        run: npm ci
+
+      - name: Lint
+        if: steps.changes.outputs.run == 'true'
+        run: npm run lint
+
+      - name: Type-check
+        if: steps.changes.outputs.run == 'true'
+        run: npm run typecheck
+
+      - name: Test
+        if: steps.changes.outputs.run == 'true'
+        run: npm run test:run
+
+      - name: Build
+        if: steps.changes.outputs.run == 'true'
+        run: npm run build
+
+      - name: Audit production dependencies
+        if: steps.changes.outputs.run == 'true'
+        run: npm audit --omit=dev --audit-level=high

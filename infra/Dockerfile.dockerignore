@@ -1,0 +1,18 @@
+# Allowlist: the build context is the repository root, but the image needs only
+# these paths. Everything else (.env files, .venv, node_modules, .git, local
+# agent state) is excluded from what is sent to the builder.
+*
+!pyproject.toml
+!uv.lock
+!backend
+# Re-exclude local secrets and dependency trees anywhere under the allowed paths.
+**/.env
+**/.env.*
+**/.venv
+**/node_modules
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+backend/.artifacts

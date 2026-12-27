@@ -1,0 +1,50 @@
+{
+  "report_id": "94007cfb2220b7cd405f438bb2bbf3dd2bd119f3c9a19019e5b9cd7dc088672c",
+  "created_at": "2026-11-24T12:00:00Z",
+  "data_origin": "local_network_observation",
+  "data_label": "Contains local network data. It was made on this machine; keep it here unless you choose to share it.",
+  "assessment_label": "Machine assessment, not reviewed by a person. The note is the person's own.",
+  "import_id": "878bd08cd497b11df38774f032e4e6d3f3eb02fe36da9e5461dd1a8079cefbca",
+  "asset": {
+    "asset_id": "1f39f991-8e6a-5743-ade4-a6c3eb91d095",
+    "address": "192.0.2.10",
+    "hostnames": [
+      "web-1.lab.example"
+    ],
+    "subnet": "192.0.2.0/24"
+  },
+  "device_type": {
+    "device_type": "server",
+    "confidence": "high",
+    "evidence": [
+      "hostname-token:web",
+      "service:https/443",
+      "service:ssh/22"
+    ],
+    "rule": "device-type-v3"
+  },
+  "statuses": [
+    "unknown"
+  ],
+  "display_status": "unknown",
+  "findings": [],
+  "assessment": {
+    "generated_at": "2026-11-24T12:00:00Z",
+    "baseline_import_id": null,
+    "snapshot_kev": "2026-11-01",
+    "snapshot_nvd": "2026-11-02",
+    "snapshot_epss": null,
+    "rule_versions": {
+      "baseline-deviation": "baseline-deviation-v3",
+      "status": "status-v2",
+      "device-type": "device-type-v3",
+      "legacy-services": "legacy-services-v1",
+      "maker-hints": "maker-hints-v1"
+    },
+    "inputs_missing": [
+      "baseline",
+      "epss_snapshot"
+    ]
+  },
+  "note": "Written before labels existed."
+}

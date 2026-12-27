@@ -1,0 +1,191 @@
+/* Base: reset, body, links, the focus ring, motion preferences, and the small pieces shared by
+   every page (screen-reader text, page sections, page titles, the refresh button, and the risk tier
+   badge). Values: docs/phase-15/design-spec.md. */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  /* Anchored jumps stop below the sticky banner and header (heights are set by AppShell). */
+  scroll-padding-top: calc(var(--stick-h, 0px) + 1rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: 0.9375rem;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+a {
+  color: var(--accent);
+}
+
+/* Page titles only use the display face, in sentence case so identifiers stay lowercase. */
+h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+/* Visible focus indicator on every interactive element (ADR-0018 D15). */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Motion is feedback only. With reduced motion requested nothing animates or fades. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Screen-reader-only text (e.g. the assessment queue's table caption) --
+   visually hidden but still present for assistive technology, never
+   `display:none`/`visibility:hidden` which would remove it from the
+   accessibility tree too. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- Risk tier badge (Task 10C) -- machine risk only, never a human
+   disposition indicator. Deliberately a distinct class family from
+   `.human-disposition*` so the two states can never be visually
+   confused (ADR-0018 D12). Bold, square, mono, uppercase, and always
+   carrying its text label (color is never the only signal). --- */
+.risk-tier-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.0625rem 0.5rem;
+  border-radius: var(--radius-badge);
+  border: 1px solid var(--muted);
+  background-color: var(--surface-2);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.risk-tier-badge--low {
+  border-color: var(--low-bd);
+  background-color: var(--low-bg);
+  color: var(--low-tx);
+}
+
+.risk-tier-badge--moderate {
+  border-color: var(--mod-bd);
+  background-color: var(--mod-bg);
+  color: var(--mod-tx);
+}
+
+.risk-tier-badge--high {
+  border-color: var(--high-bd);
+  background-color: var(--high-bg);
+  color: var(--high-tx);
+}
+
+.risk-tier-badge--critical {
+  border-color: var(--crit-bd);
+  background-color: var(--crit-bg);
+  color: var(--crit-tx);
+}
+
+/* --- Manual refresh button (queue + detail pages): outlined mono, square, with a soft glow --- */
+.refresh-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.375rem 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    box-shadow var(--t-fast) var(--ease);
+}
+
+.refresh-button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 14px -2px var(--accent);
+}
+
+.refresh-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* --- Page section spacing (assessment queue and detail pages) --- */
+.page-section {
+  margin-top: 1.5rem;
+}
+
+.page-meta {
+  margin-top: 1rem;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+/* One-time entrance (decision log 16): the first eight rows or panels of a page rise and fade in,
+   250 ms each with a 40 ms stagger, when the page's content first appears. useRouteEntrance marks
+   them (data-enter-i) and removes the mark when the animation ends, so a later render, refresh,
+   sort, filter, or theme switch never replays it. Opacity and transform only; with `backwards` fill
+   the end state is the normal state, so content is visible if the animation never runs. */
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+[data-enter-i] {
+  animation: enter-rise 250ms var(--ease) backwards;
+  animation-delay: calc(var(--enter-i, 0) * 40ms);
+}
+
+@media print {
+  [data-enter-i],
+  .home-page > h2::before,
+  .assessment-detail__title-row::before {
+    animation: none !important;
+  }
+}

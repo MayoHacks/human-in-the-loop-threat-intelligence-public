@@ -1,0 +1,44 @@
+{
+  "title": "FORMAT FIXTURE - invented records for parser tests, not CISA data",
+  "catalogVersion": "0000.00.00",
+  "dateReleased": "2000-01-01T00:00:00.0000Z",
+  "count": 3,
+  "vulnerabilities": [
+    {
+      "cveID": "CVE-0000-00001",
+      "vendorProject": "Example Vendor",
+      "product": "Example Product A",
+      "vulnerabilityName": "Example Product A format-fixture flaw",
+      "dateAdded": "2000-01-02",
+      "shortDescription": "An invented description used only to test the parser.",
+      "requiredAction": "Invented action text for the fixture.",
+      "dueDate": "2000-01-23",
+      "knownRansomwareCampaignUse": "Unknown",
+      "notes": "Invented note.",
+      "cwes": ["CWE-0"]
+    },
+    {
+      "cveID": "CVE-0000-00002",
+      "vendorProject": "Example Vendor",
+      "product": "Example Product B",
+      "vulnerabilityName": "Example Product B format-fixture flaw",
+      "dateAdded": "2000-01-03",
+      "shortDescription": "Another invented description.",
+      "requiredAction": "Invented action text for the fixture.",
+      "dueDate": "",
+      "knownRansomwareCampaignUse": "Known",
+      "notes": "",
+      "cwes": []
+    },
+    {
+      "cveID": "CVE-0000-00003",
+      "vendorProject": "Example Vendor Two",
+      "product": "Example Product C",
+      "vulnerabilityName": "Example Product C format-fixture flaw",
+      "dateAdded": "2000-01-04",
+      "shortDescription": "A third invented description.",
+      "requiredAction": "Invented action text for the fixture.",
+      "dueDate": "2000-01-25"
+    }
+  ]
+}

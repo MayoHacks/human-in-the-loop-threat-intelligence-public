@@ -1,0 +1,538 @@
+/* Detail page: the section rail, the fact card, label-on-border panels with an index, left-bar
+   accordions, the stepper history, the human disposition block, the title row, and the error and
+   not-found states. Values: docs/phase-15/design-spec.md, section 4. The page-title band and its
+   drift are in shell.css; the entrance is in base.css. */
+
+/* The detail page is wider than the base column (the rail sits beside the content). */
+body:has(.detail-layout) {
+  --main-w: 80rem;
+}
+
+/* Reading width: prose stops near 70 characters (58ch); tables, cards, the rail, and panels do not. */
+.detail-content p,
+.detail-content li,
+.detail-content blockquote {
+  max-width: 58ch;
+}
+
+.detail-content .factsheet p,
+.detail-content .factsheet li {
+  max-width: none;
+}
+
+/* ----- Rail and layout ----- */
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.detail-content {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.section-rail {
+  position: sticky;
+  top: calc(var(--stick-h, 3rem) + 1rem);
+}
+
+.section-rail ol {
+  position: relative;
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0 0 0 1rem;
+  list-style: none;
+}
+
+.section-rail ol::before {
+  content: "";
+  position: absolute;
+  left: 0.3125rem;
+  top: 0.75rem;
+  bottom: 0.75rem;
+  width: 2px;
+  background: var(--border-strong);
+}
+
+.section-rail a {
+  position: relative;
+  display: block;
+  padding: 0.4375rem 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+
+.section-rail a:hover {
+  color: var(--text);
+}
+
+.section-rail a::before {
+  content: "";
+  position: absolute;
+  left: -1rem;
+  top: 0.6875rem;
+  width: 0.5625rem;
+  height: 0.5625rem;
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.section-rail a.is-past::before {
+  background: var(--border-strong);
+}
+
+.section-rail a[aria-current="true"] {
+  color: var(--text);
+}
+
+.section-rail a[aria-current="true"]::before {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+@media (max-width: 64rem) {
+  .detail-layout {
+    display: block;
+  }
+
+  .detail-content {
+    grid-column: auto;
+  }
+
+  .section-rail {
+    position: static;
+    margin-bottom: 1rem;
+    overflow-x: auto;
+  }
+
+  .section-rail ol {
+    display: flex;
+    gap: 1.25rem;
+    padding-left: 0;
+  }
+
+  .section-rail ol::before,
+  .section-rail a::before {
+    display: none;
+  }
+
+  .section-rail a {
+    white-space: nowrap;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .section-rail a[aria-current="true"] {
+    border-bottom-color: var(--accent);
+  }
+}
+
+/* ----- Title row ----- */
+
+.assessment-detail__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.875rem;
+  margin-top: 0.5rem;
+}
+
+.assessment-detail__title-row h2 {
+  margin: 0;
+  font-size: 1.3125rem;
+}
+
+.assessment-detail__score {
+  font-weight: 600;
+}
+
+.assessment-detail__id {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  word-break: break-all;
+}
+
+.assessment-detail__id code {
+  overflow-wrap: anywhere;
+}
+
+/* ----- Fact card: the label sits on the border; the status header holds the two badges ----- */
+
+.factsheet {
+  position: relative;
+  margin: 1.5rem 0 0;
+  padding: 1.125rem 1rem 0.875rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: var(--surface);
+}
+
+.factsheet__title {
+  position: absolute;
+  top: 0;
+  left: 0.75rem;
+  transform: translateY(-50%);
+  max-width: calc(100% - 1.5rem);
+  margin: 0;
+  padding: 0 0.5rem;
+  background: var(--bg);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.factsheet__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin: 0 0 0.75rem;
+  padding: 0 0 0.625rem;
+  border-bottom: 1px dashed var(--border-strong);
+}
+
+.factsheet__id {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.factsheet__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* The review state is a human-review result: an outline in the human color, never a tier color. */
+.factsheet__status .queue-review-status {
+  padding: 0.0625rem 0.5rem;
+  border: 1px solid var(--human);
+  border-radius: 2px;
+  color: var(--human);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.factsheet__status .queue-review-status--awaiting,
+.factsheet__status .queue-review-status--loading,
+.factsheet__status .queue-review-status--unavailable {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.factsheet dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.625rem 1.25rem;
+  margin: 0;
+}
+
+.factsheet dt {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.factsheet dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ----- Panels: each section has its label on the border, with an index ----- */
+
+.detail-content .page-section {
+  position: relative;
+  margin-top: 1.75rem;
+  padding: 1.25rem 1rem 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+}
+
+.detail-content .page-section > h3,
+.detail-content .page-section > section > h3 {
+  position: absolute;
+  top: 0;
+  left: 0.75rem;
+  transform: translateY(-50%);
+  max-width: calc(100% - 1.5rem);
+  margin: 0;
+  padding: 0 0.5rem;
+  background: var(--bg);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.analyst-narrative-section > h3 {
+  margin: 0 0 0.5rem;
+  padding-top: 0.5rem;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.eyebrow-index {
+  margin-right: 0.5rem;
+  color: var(--muted);
+}
+
+/* The history's own heading repeats the panel label; keep it for assistive technology only. */
+.audit-timeline > h4 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ----- Evidence, narrative, verification, packet ----- */
+
+.evidence-section,
+.analyst-narrative-section,
+.verification-section {
+  margin-top: 1rem;
+  padding: 0.5rem 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: transparent;
+}
+
+.evidence-section__claim,
+.evidence-section__orphaned {
+  border-top: 1px solid var(--border);
+  padding-top: 0.625rem;
+  margin-top: 0.625rem;
+}
+
+.evidence-section__caveat,
+.analyst-narrative-section__caption,
+.analyst-narrative-section__abstention,
+.review-packet-section__caption,
+.review-packet-section__abstention {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.analyst-narrative-section__caption {
+  font-size: 0.875rem;
+}
+
+.analyst-narrative-section__segment {
+  margin-top: 0.625rem;
+}
+
+.review-packet-section {
+  margin-top: 0;
+}
+
+.review-packet-section__disclosure {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-style: italic;
+}
+
+.citation-list {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+
+.citation-list li {
+  margin-bottom: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--border-strong);
+  background: var(--surface-2);
+}
+
+.verification-check--pass {
+  border-left: 3px solid var(--low-bd);
+  padding-left: 0.625rem;
+}
+
+.verification-check--fail {
+  border-left: 3px solid var(--crit-bd);
+  padding-left: 0.625rem;
+}
+
+/* ----- Left-bar accordions (native details: keyboard operable, text stays in the page) ----- */
+
+details {
+  border: 0;
+  border-left: 3px solid var(--border-strong);
+  background: var(--surface-2);
+}
+
+details[open] {
+  border-left-color: var(--accent);
+}
+
+details > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+details > summary::after {
+  content: "+";
+  margin-left: auto;
+  width: 1.5rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+details[open] > summary::after {
+  content: "\2212";
+}
+
+details > :not(summary) {
+  margin-left: 0.75rem;
+  margin-right: 0.75rem;
+}
+
+details > :last-child {
+  margin-bottom: 0.75rem;
+}
+
+/* ----- History: a stepper of recorded events, each expanding to its detail ----- */
+
+.audit-timeline .history-stepper {
+  list-style: none;
+  margin: 0.75rem 0 0 0.3125rem;
+  padding: 0 0 0 0.5rem;
+  border: 0;
+  border-left: 2px solid var(--border-strong);
+  border-radius: 0;
+  background: transparent;
+}
+
+.audit-timeline .history-step {
+  position: relative;
+  padding: 0.375rem 0 0.5rem 1rem;
+  border: 0;
+}
+
+.history-step::before {
+  content: "";
+  position: absolute;
+  left: -0.84375rem;
+  top: 0.9375rem;
+  width: 0.5625rem;
+  height: 0.5625rem;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.history-step--current::before {
+  background: var(--accent);
+}
+
+.history-step--pending::before {
+  border-style: dashed;
+  border-color: var(--muted);
+}
+
+.history-step__label {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  max-width: none;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.history-step summary time {
+  color: var(--muted);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ----- Human disposition: a block with a human-color bar, never a badge ----- */
+
+.human-disposition {
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--human);
+  border-radius: 2px;
+  padding: 0.875rem 1rem;
+  background: var(--surface);
+}
+
+.human-disposition__decision {
+  margin: 0 0 0.375rem;
+  font-weight: 600;
+}
+
+.human-disposition__meta {
+  margin: 0.25rem 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.human-disposition__disclosure {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-style: italic;
+}
+
+/* ----- Errors and not-found ----- */
+
+.error-state {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--crit-bd);
+  border-radius: 2px;
+  background: var(--crit-bg);
+  color: var(--crit-tx);
+}
+
+.error-state__heading {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.not-found-page {
+  text-align: center;
+  padding: 3rem 1rem;
+}

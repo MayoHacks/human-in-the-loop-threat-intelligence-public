@@ -1,0 +1,220 @@
+/* Shell: the safety banner, the frosted app header with the theme control, the main column, the
+   page-title band, and the skip link. Values: docs/phase-15/design-spec.md, section 4. */
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Safety banner (ADR-0018 D16): static, one chip per label, an accent rule above. The words are
+   unchanged; the separators became chips. */
+.safety-banner {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 0.5rem;
+  padding: 0.4375rem 1rem;
+  border-top: 3px solid var(--accent);
+  border-bottom: 1px solid var(--banner-border);
+  background-color: var(--banner-bg);
+  color: var(--banner-text);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.safety-banner__chip {
+  padding: 0 0.5rem;
+  border: 1px solid var(--banner-text);
+  border-radius: var(--radius-badge);
+  font-weight: 500;
+}
+
+/* Frosted header: the header color at 70% over what scrolls beneath, blurred, with a hairline.
+   Measured worst-case text contrast is above 5:1 in both themes (design-spec.md). */
+.app-header {
+  position: sticky;
+  top: var(--banner-h, 0px);
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid var(--border-strong);
+  background-color: color-mix(in srgb, var(--header-bg) 70%, transparent);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .app-header {
+    background-color: var(--header-bg);
+  }
+}
+
+@media (forced-colors: active) {
+  .app-header {
+    background-color: Canvas;
+  }
+}
+
+/* Condensed after a few pixels of scroll: less padding, no animated size change. */
+.app-header--condensed {
+  padding-top: 0.4375rem;
+  padding-bottom: 0.4375rem;
+}
+
+.app-header__title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--header-title);
+}
+
+/* Theme control: System, Light, Dark. */
+.theme-control {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+}
+
+.theme-control__label {
+  align-self: center;
+  padding: 0 0.5rem 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.theme-control button {
+  min-height: 2rem;
+  padding: 0.25rem 0.75rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color var(--t-fast) var(--ease),
+    background-color var(--t-fast) var(--ease);
+}
+
+.theme-control button:hover {
+  background-color: var(--surface-2);
+}
+
+.theme-control button[aria-pressed="true"] {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.theme-control button[aria-pressed="true"]::before {
+  content: "\2713\00a0";
+}
+
+.app-main {
+  flex: 1;
+  padding: 1.25rem 1.5rem 3rem;
+  /* The queue and detail styles widen this to the spec's 80rem for their own pages (15I, 15J). */
+  max-width: var(--main-w, 60rem);
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Page-title band: the only place for texture (a faint dot grid and a faint accent gradient),
+   never on the sticky header and never behind reading text. The gradient is its own layer
+   (::before) that drifts slowly (decision log 16): 24 s per cycle, ease in and out, alternating,
+   low amplitude. It sits behind the title (isolation and z-index), is clipped by the band
+   (overflow), keeps the same 16% tint so the title's contrast bound is unchanged, and is static
+   under reduced motion (base.css turns every animation off). */
+.home-page > h2,
+.assessment-detail__title-row {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  background-image: radial-gradient(var(--border) 1px, transparent 1.3px);
+  background-size: 14px 14px;
+}
+
+.home-page > h2::before,
+.assessment-detail__title-row::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -8%;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    color-mix(in srgb, var(--accent) 16%, transparent)
+  );
+  animation: title-band-drift 24s ease-in-out infinite alternate;
+}
+
+@keyframes title-band-drift {
+  from {
+    transform: translateX(-6%);
+  }
+  to {
+    transform: translateX(6%);
+  }
+}
+
+.home-page > h2 {
+  margin: 0.5rem 0 0.75rem;
+  font-size: 1.5rem;
+}
+
+/* Phone: only the banner stays pinned; the header scrolls away to keep the page usable. */
+@media (max-width: 40rem) {
+  .app-header {
+    position: static;
+    padding: 0.75rem 1rem;
+  }
+
+  .app-main {
+    padding: 1rem;
+  }
+
+  .theme-control button {
+    min-height: 2.75rem;
+  }
+}
+
+/* --- Phase 15F queue usability (review, filters, cards, and skip link) --- */
+.skip-link {
+  position: absolute;
+  z-index: 50;
+  top: 0.5rem;
+  left: 0.5rem;
+  transform: translateY(-200%);
+  border: 2px solid var(--color-focus);
+  border-radius: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}

@@ -1,0 +1,48 @@
+name: repo-guards
+
+# The small set of backend tests that read documentation, the README or frontend files. A pull request
+# that changes only those files skips the full backend suite (`backend-ci.yml`), so these still run:
+# - tests/security: the real-data scan (no committed hardware address or real-looking data), the
+#   data-notice text, the theming boundaries, and the evaluation-artifact rule;
+# - the data-notice copy check (docs/data-notices.md against frontend/src/content/dataNotice.ts);
+# - the real-evaluation disclosure check (docs/real-evaluation-disclosure.md).
+# A pull request that changes backend files runs the full suite, which includes all of these.
+on:
+  pull_request:
+    paths:
+      - "docs/**"
+      - "**/*.md"
+      - "frontend/**"
+      - ".github/workflows/repo-guards.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: repo-guards-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  guards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@caf0cab7a618c569241d31dcd442f54681755d39 # v3.2.4
+        with:
+          enable-cache: true
+
+      - name: Set up Python
+        run: uv python install 3.12
+
+      - name: Install dependencies
+        run: uv sync --all-groups
+
+      - name: Repository guard tests
+        run: >-
+          uv run pytest
+          backend/tests/security
+          backend/tests/unit/test_data_notice_copy.py
+          backend/tests/unit/realeval/test_report.py

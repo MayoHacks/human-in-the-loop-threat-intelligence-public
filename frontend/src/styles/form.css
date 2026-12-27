@@ -1,0 +1,139 @@
+/* Review form: the human review action form and its phone rules. */
+
+/* --- Human review action form (Task 15C / U1) --- */
+.human-review-action-form {
+  font-size: 1rem;
+}
+
+.human-review-action-form__disclosure {
+  border: 1px solid var(--color-banner-border);
+  border-left: 4px solid var(--color-accent);
+  border-radius: 0.375rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--color-banner-bg);
+}
+
+.human-review-action-form form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.human-review-action-form form h4 {
+  margin: 0;
+}
+
+.human-review-action-form fieldset {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+  background-color: var(--color-surface);
+}
+
+.human-review-action-form legend {
+  padding: 0 0.25rem;
+  font-weight: 600;
+}
+
+.human-review-action-form__option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+  background-color: var(--color-surface);
+  cursor: pointer;
+}
+
+.human-review-action-form__option input {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: 0 0 auto;
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
+.human-review-action-form__field {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.human-review-action-form__field label {
+  font-weight: 600;
+}
+
+.human-review-action-form__field input,
+.human-review-action-form__field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.human-review-action-form__field input {
+  min-height: 44px;
+}
+
+.human-review-action-form__field textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.human-review-action-form__hint {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.human-review-action-form__submission-feedback {
+  border: 1px solid var(--color-status-error-border);
+  border-radius: 0.375rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--color-status-error-bg);
+}
+
+.human-review-action-form button {
+  min-height: 44px;
+  justify-self: start;
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--color-accent);
+  border-radius: 0.375rem;
+  background-color: var(--color-surface);
+  color: var(--color-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.human-review-action-form form button[type="submit"] {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-surface);
+}
+
+.human-review-action-form button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (max-width: 40rem) {
+  .human-review-action-form__option {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .human-review-action-form__field input,
+  .human-review-action-form__field textarea {
+    width: 100%;
+  }
+}

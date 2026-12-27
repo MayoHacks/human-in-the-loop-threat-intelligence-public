@@ -1,0 +1,70 @@
+[project]
+name = "human-in-the-loop-threat-intelligence"
+version = "0.1.0"
+description = "Human-in-the-loop agentic AI framework for predictive threat intelligence (academic capstone)."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "pydantic>=2.9",
+    "sqlalchemy[asyncio]>=2.0",
+    "asyncpg>=0.30",
+    "alembic>=1.13",
+    "scikit-learn>=1.9,<2.0",
+]
+
+[project.optional-dependencies]
+anthropic = [
+    "anthropic>=2.18.0",
+]
+mcp = [
+    "mcp>=2.2,<3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.7",
+    "mypy>=1.13",
+    "httpx>=0.28",
+    "pytest-asyncio>=0.24",
+    "uvicorn>=0.32",
+    "testcontainers[postgres]>=4.8",
+    "anthropic>=2.18.0",
+    "mcp>=2.2,<3",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["backend"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["app", "synthetic_data"]
+mypy_path = "backend"
+
+# testcontainers ships no py.typed marker / stubs; used only by the
+# Phase 3B Postgres integration-test infrastructure (backend/tests/conftest.py
+# and friends), never by application code.
+[[tool.mypy.overrides]]
+module = "testcontainers.*"
+ignore_missing_imports = true
+
+# scikit-learn ships no py.typed marker / stubs; used only by
+# app/training (ADR-0012), never elsewhere in application code.
+[[tool.mypy.overrides]]
+module = "sklearn.*"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["backend"]
+asyncio_mode = "auto"
+
+[tool.uv]
+package = false

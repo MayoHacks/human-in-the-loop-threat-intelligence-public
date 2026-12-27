@@ -1,0 +1,7 @@
+#FORMAT FIXTURE - invented rows for parser tests, not EPSS data
+#model_version:v0000.00.00,score_date:2000-01-02T00:00:00Z
+cve,epss,percentile
+CVE-0000-00001,0.00500,0.40000
+CVE-0000-00002,0.97000,0.99900
+CVE-0000-00003,0.00000,0.00000
+CVE-0000-00004,1.00000,1.00000

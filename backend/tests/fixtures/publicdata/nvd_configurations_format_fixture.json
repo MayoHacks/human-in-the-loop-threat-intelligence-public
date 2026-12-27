@@ -1,0 +1,112 @@
+{
+  "resultsPerPage": 5,
+  "startIndex": 0,
+  "totalResults": 5,
+  "format": "NVD_CVE",
+  "version": "2.0",
+  "timestamp": "2000-01-05T00:00:00.000",
+  "vulnerabilities": [
+    {
+      "cve": {
+        "id": "CVE-0000-00101",
+        "sourceIdentifier": "format-fixture@example.invalid",
+        "published": "2000-01-01T10:00:00.000",
+        "lastModified": "2000-01-04T10:00:00.000",
+        "vulnStatus": "Analyzed",
+        "descriptions": [ { "lang": "en", "value": "FORMAT FIXTURE: an OR configuration with every version bound." } ],
+        "configurations": [
+          {
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [
+                  { "vulnerable": true, "criteria": "cpe:2.3:a:example_vendor:example_product:1.2.3:*:*:*:*:*:*:*", "matchCriteriaId": "00000000-0000-0000-0000-000000000001" },
+                  { "vulnerable": true, "criteria": "cpe:2.3:a:example_vendor:example_product:*:*:*:*:*:*:*:*", "versionStartIncluding": "2.0", "versionEndExcluding": "2.5" },
+                  { "vulnerable": true, "criteria": "cpe:2.3:a:example_vendor:example_product:*:*:*:*:*:*:*:*", "versionStartExcluding": "3.0", "versionEndIncluding": "3.4" }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-0000-00102",
+        "published": "2000-01-02T10:00:00.000",
+        "lastModified": "2000-01-02T10:00:00.000",
+        "vulnStatus": "Analyzed",
+        "descriptions": [ { "lang": "en", "value": "FORMAT FIXTURE: an AND configuration with a platform condition and a negated node." } ],
+        "configurations": [
+          {
+            "operator": "AND",
+            "nodes": [
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [ { "vulnerable": true, "criteria": "cpe:2.3:a:example_vendor:example_app:*:*:*:*:*:*:*:*", "versionEndExcluding": "9.0" } ]
+              },
+              {
+                "operator": "OR",
+                "negate": false,
+                "cpeMatch": [ { "vulnerable": false, "criteria": "cpe:2.3:o:example_vendor:example_os:-:*:*:*:*:*:*:*" } ]
+              },
+              {
+                "operator": "OR",
+                "negate": true,
+                "cpeMatch": [ { "vulnerable": true, "criteria": "cpe:2.3:a:example_vendor:example_excluded:1.0:*:*:*:*:*:*:*" } ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-0000-00103",
+        "published": "2000-01-03T10:00:00.000",
+        "lastModified": "2000-01-03T10:00:00.000",
+        "vulnStatus": "Deferred",
+        "descriptions": [ { "lang": "en", "value": "FORMAT FIXTURE: no configurations, but a CVE-record affected list." } ],
+        "affected": [
+          {
+            "source": "format-fixture@example.invalid",
+            "affectedData": [
+              {
+                "vendor": "Example Vendor",
+                "product": "Example Product",
+                "defaultStatus": "unaffected",
+                "versions": [
+                  { "version": "1.0.0", "lessThan": "1.4.2", "versionType": "semver", "status": "affected" },
+                  { "version": "1.4.2", "versionType": "semver", "status": "unaffected" },
+                  { "version": "n/a", "status": "affected" }
+                ]
+              },
+              { "vendor": "n/a", "product": "n/a", "versions": [ { "version": "n/a", "status": "affected" } ] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-0000-00104",
+        "published": "2000-01-04T10:00:00.000",
+        "lastModified": "2000-01-04T10:00:00.000",
+        "vulnStatus": "Rejected",
+        "descriptions": [ { "lang": "en", "value": "FORMAT FIXTURE: a rejected record." } ]
+      }
+    },
+    {
+      "cve": {
+        "id": "CVE-0000-00105",
+        "published": "2000-01-05T10:00:00.000",
+        "lastModified": "2000-01-05T10:00:00.000",
+        "vulnStatus": "Analyzed",
+        "descriptions": [ { "lang": "en", "value": "FORMAT FIXTURE: a configuration this parser cannot read; the record is kept and flagged." } ],
+        "configurations": [ { "nodes": [ { "cpeMatch": [ { "vulnerable": true, "criteria": 42 } ] } ] } ]
+      }
+    }
+  ]
+}

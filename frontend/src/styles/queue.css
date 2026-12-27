@@ -1,0 +1,361 @@
+/* Queue page: the connection status, the assessment table (and its phone card layout),
+   the filters and sort controls, and the per-row review status. */
+
+.connection-status {
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  padding: 1rem;
+  background-color: var(--color-surface);
+}
+
+.connection-status__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-status-loading-border);
+  background-color: var(--color-status-loading-bg);
+  font-weight: 600;
+}
+
+.connection-status__badge--ok {
+  border-color: var(--color-status-ok-border);
+  background-color: var(--color-status-ok-bg);
+  color: var(--color-status-ok-border);
+}
+
+.connection-status__badge--error {
+  border-color: var(--color-status-error-border);
+  background-color: var(--color-status-error-bg);
+  color: var(--color-status-error-border);
+}
+
+body:has(.home-page) {
+  --main-w: 80rem;
+}
+
+/* --- Assessment queue table (Task 10C) --- */
+.assessment-table-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 0.375rem;
+  background-color: var(--color-surface);
+}
+
+.assessment-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.assessment-table th,
+.assessment-table td {
+  padding: 0.625rem 0.875rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+@media (min-width: 40.01rem) {
+  .assessment-table thead th {
+    background-color: var(--surface-2);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}
+
+.assessment-table tbody tr {
+  transition: background-color 150ms var(--ease);
+}
+
+.assessment-table tbody tr:hover,
+.assessment-table tbody tr:focus-within {
+  background-color: var(--surface-2);
+}
+
+.assessment-table tbody td:first-child,
+.assessment-table tbody td:nth-child(4),
+.assessment-table tbody td:nth-child(5) {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.assessment-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.home-page__hint {
+  margin: 0.75rem 0;
+  color: var(--color-text-muted);
+}
+
+.counts-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.counts-strip__group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--border);
+}
+
+.counts-strip__title {
+  flex: 1 0 100%;
+  margin: 0;
+  padding: 0.375rem 0.75rem;
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.counts-strip__item {
+  display: grid;
+  flex: 1 1 6.5rem;
+  padding: 0.625rem 0.75rem;
+  background: var(--surface);
+}
+
+.counts-strip__item--tier-critical {
+  box-shadow: inset 3px 0 0 var(--crit-bd);
+}
+
+.counts-strip__item--tier-high {
+  box-shadow: inset 3px 0 0 var(--high-bd);
+}
+
+.counts-strip__item--tier-moderate {
+  box-shadow: inset 3px 0 0 var(--mod-bd);
+}
+
+.counts-strip__item--tier-low {
+  box-shadow: inset 3px 0 0 var(--low-bd);
+}
+
+.counts-strip__value {
+  font: 500 1.75rem/1.1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.counts-strip__label,
+.counts-strip__unknown {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.counts-strip__unknown {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.queue-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin: 1rem 0 0.75rem;
+}
+
+.queue-controls__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+.queue-controls label {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 600;
+}
+
+.queue-controls select,
+.queue-controls__reset {
+  min-height: 2.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  padding: 0.375rem 0.625rem;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.queue-controls__reset {
+  background: transparent;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition:
+    color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    box-shadow var(--t-fast) var(--ease);
+}
+
+.queue-controls__reset:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 14px -2px var(--accent);
+}
+
+.queue-controls__count {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.assessment-table__sort {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.queue-review-status {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+@media (max-width: 40rem) {
+  .assessment-table-wrapper {
+    overflow: visible;
+    border: 0;
+    background: transparent;
+  }
+
+  .assessment-table {
+    display: block;
+  }
+
+  /* Card layout: the header becomes a compact "Sort by" bar that keeps the two
+     sort buttons visible and focusable; column labels without a control stay
+     available to assistive technology but are visually hidden (each card cell
+     carries its own data-label). */
+  .assessment-table thead {
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+
+  .assessment-table thead tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .assessment-table thead tr::before {
+    content: "Sort by";
+    color: var(--color-text-muted);
+    font-weight: 600;
+  }
+
+  .assessment-table thead th {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .assessment-table thead th:not(:has(button)) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .assessment-table thead th button {
+    min-height: 44px;
+  }
+
+  .assessment-table tbody {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .assessment-table tbody tr {
+    display: grid;
+    gap: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 0.375rem;
+    background: var(--color-surface);
+  }
+
+  .assessment-table tbody td {
+    display: grid;
+    grid-template-columns: minmax(7rem, 0.8fr) minmax(0, 1.2fr);
+    gap: 0.75rem;
+    align-items: start;
+    padding: 0.625rem 0.75rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .assessment-table tbody td::before {
+    content: attr(data-label);
+    color: var(--color-text-muted);
+    font-weight: 600;
+  }
+
+  .assessment-table tbody tr:last-child td {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .assessment-table tbody tr:last-child td:last-child {
+    border-bottom: 0;
+  }
+}
+
+@media (min-width: 64rem) {
+  .assessment-table-wrapper {
+    overflow: visible;
+  }
+
+  /* Sticky headers need no scroll container, so wide values wrap inside their cell instead of
+     pushing the table past the page. */
+  .assessment-table th,
+  .assessment-table td {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .assessment-table thead th {
+    position: sticky;
+    top: var(--stick-h, 3rem);
+    z-index: 5;
+  }
+}
+
+/* ----- network discovery label and the local network page (18E) ----- */
+.network-discovery { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; margin: .75rem 0; padding: .5rem .75rem; border: 1px solid var(--border-strong); border-left: 3px solid var(--border-strong); border-radius: 2px; background: var(--surface); }
+.network-discovery[data-mode="passive"] { border-left-color: var(--accent); }
+.network-discovery__label { color: var(--accent); font-family: var(--font-mono); font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase; }
+.network-discovery__mode { font-weight: 600; }
+.network-discovery__note { color: var(--muted); font-size: .875rem; }
+.network-empty { margin-top: 1rem; padding: 1rem 1.25rem; border: 1px dashed var(--border-strong); border-radius: 2px; background: var(--surface); }
+.network-empty__title { margin: 0 0 .5rem; font-weight: 600; }
+.network-note { color: var(--muted); font-style: italic; }
+

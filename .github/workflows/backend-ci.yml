@@ -1,0 +1,70 @@
+name: backend-ci
+
+# Usage note (2026-12-12): GitHub Actions minutes are limited, so this suite runs only where it can
+# tell us something.
+# - It runs on pull requests, not again on every push to main: the pull request already ran it on the
+#   same code, and `workflow_dispatch` runs it on demand.
+# - A pull request that changes only documentation, Markdown or the frontend skips the slow steps.
+#   The few backend tests that read those files are run by `repo-guards.yml`, which is small.
+# - A newer push to the same pull request cancels the older run.
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: backend-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  lint-typecheck-test:
+    runs-on: ubuntu-latest
+    steps:
+      # main requires this check, and a workflow that never starts never reports it, so the pull request
+      # stays blocked. So it always starts, and this step decides whether the slow steps are needed. If
+      # the step cannot tell, it runs them; if it fails, the check fails.
+      - name: Decide whether the backend suite is needed
+        id: changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          run=true
+          if [ -n "$PR" ]; then
+            files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR/files" \
+              --jq '.[] | .filename, (.previous_filename // empty)')
+            if [ -n "$files" ] && ! grep -qvE '^(docs/|frontend/)|\.md$' <<<"$files"; then run=false; fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.changes.outputs.run == 'true'
+
+      - name: Install uv
+        if: steps.changes.outputs.run == 'true'
+        uses: astral-sh/setup-uv@caf0cab7a618c569241d31dcd442f54681755d39 # v3.2.4
+        with:
+          enable-cache: true
+
+      - name: Set up Python
+        if: steps.changes.outputs.run == 'true'
+        run: uv python install 3.12
+
+      - name: Install dependencies
+        if: steps.changes.outputs.run == 'true'
+        run: uv sync --all-groups
+
+      - name: Lint (ruff)
+        if: steps.changes.outputs.run == 'true'
+        run: uv run ruff check .
+
+      - name: Type-check (mypy)
+        if: steps.changes.outputs.run == 'true'
+        run: uv run mypy backend
+
+      - name: Test (pytest)
+        if: steps.changes.outputs.run == 'true'
+        run: uv run pytest

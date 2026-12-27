@@ -1,0 +1,6 @@
+address,hostname,mac,protocol,port,state,service_name,product,version,cpe
+192.0.2.10,asset-alpha.lab.example,02:00:00:00:00:10,tcp,443,open,https,Example Web,1.0,cpe:2.3:a:example:web:1.0:*:*:*:*:*:*:*
+192.0.2.10,asset-alpha-alt.lab.example,,tcp,443,closed,ignored-service,Ignored Product,9.9,
+192.0.2.10,,02:00:00:00:00:10,tcp,22,open,ssh,Example SSH,2.0,
+198.51.100.20,asset-beta.lab.example,,udp,53,open,dns,Example DNS,1.0,
+203.0.113.30,asset-gamma.lab.example,,,,,,,,

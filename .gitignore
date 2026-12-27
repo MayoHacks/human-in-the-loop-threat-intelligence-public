@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Node / frontend
+node_modules/
+dist/
+frontend/build/
+coverage/
+*.local
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Phase 4A evaluation artifacts (ADR-0011): generated benchmark reports
+# (JSON + human-readable text) are reproducible from a dataset manifest's
+# seed and a benchmark run's recorded config -- never committed. Only the
+# manifest/run metadata persisted in PostgreSQL, and small hand-built test
+# fixtures, are checked in.
+#
+# Also covers Phase 4B (ADR-0012 Task #7) durable model artifacts, written
+# beneath backend/.artifacts/models/ by FilesystemArtifactStore -- these
+# are reproducible from a training run's recorded (seed, config_version)
+# and are never committed either; only model_manifests/model_artifacts
+# metadata persisted in PostgreSQL is checked in. See
+# docs/model-governance.md for how to remove local generated artifacts
+# safely.
+backend/.artifacts/
+
+# Phase 18 (ADR-0030): imported local network observations. Never committed.
+backend/.local-network-data/
+
+# Phase 16 (ADR-0029): downloaded public dataset snapshots. Never committed.
+backend/.local-public-data/
+
+# Phase 17 (ADR-0031): aggregate-only real-outcome evaluation results.
+backend/.local-evaluation/
