@@ -30,7 +30,7 @@ export function ScanPanel({ mode }: { mode: NetworkDiscoveryMode }) {
   const busy = isScanActive(status.job);
   const loadFailed = status.error || detected.status === "error";
   let reason: string | null = null;
-  if (mode !== "active") reason = "Scanning is off. Start the server with NETWORK_DISCOVERY_MODE=active to turn it on";
+  if (mode !== "active") reason = "Scanning is off. Start the server with NETWORK_DISCOVERY_MODE=active to turn it on. Steps are in the README under “Turn on scanning”.";
   else if (busy) reason = "A scan is already running."; // before any error: the server is busy with the scan itself
   else if (loadFailed) reason = "Scan unavailable. Could not load scan settings or status.";
   else if (!status.ready || detected.status === "loading" || detected.data === null) reason = "Checking scan availability…";

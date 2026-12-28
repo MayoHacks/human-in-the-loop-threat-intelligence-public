@@ -8,7 +8,7 @@
 .human-review-action-form__disclosure {
   border: 1px solid var(--color-banner-border);
   border-left: 4px solid var(--color-accent);
-  border-radius: 0.375rem;
+  border-radius: var(--radius);
   padding: 0.75rem 1rem;
   background-color: var(--color-banner-bg);
 }
@@ -30,7 +30,7 @@
   margin: 0;
   padding: 0.75rem;
   border: 1px solid var(--color-border);
-  border-radius: 0.375rem;
+  border-radius: var(--radius);
   background-color: var(--color-surface);
 }
 
@@ -46,7 +46,7 @@
   min-height: 44px;
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--color-border);
-  border-radius: 0.375rem;
+  border-radius: var(--radius);
   background-color: var(--color-surface);
   cursor: pointer;
 }
@@ -73,8 +73,8 @@
   width: 100%;
   min-width: 0;
   padding: 0.625rem 0.75rem;
-  border: 1px solid var(--color-border);
-  border-radius: 0.375rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
   background-color: var(--color-surface);
   color: var(--color-text);
   font: inherit;
@@ -97,7 +97,7 @@
 
 .human-review-action-form__submission-feedback {
   border: 1px solid var(--color-status-error-border);
-  border-radius: 0.375rem;
+  border-radius: var(--radius);
   padding: 0.75rem 1rem;
   background-color: var(--color-status-error-bg);
 }
@@ -107,7 +107,7 @@
   justify-self: start;
   padding: 0.625rem 1rem;
   border: 1px solid var(--color-accent);
-  border-radius: 0.375rem;
+  border-radius: var(--radius);
   background-color: var(--color-surface);
   color: var(--color-accent);
   font: inherit;

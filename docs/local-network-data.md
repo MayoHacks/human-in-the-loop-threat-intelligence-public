@@ -24,9 +24,8 @@ In every mode, the API answers only requests addressed to `localhost`, `127.0.0.
 re-points its own name at your computer cannot read this data through your browser. Start the API on `127.0.0.1`
 (`--host 127.0.0.1`, which is also uvicorn's default), never on `0.0.0.0`, so other devices cannot reach it.
 
-**About `active`.** Do not set it until the dashboard's scan button exists (work item 19E): until then the dashboard
-does not know the value. Scanning also needs Nmap, which you install yourself (the application never installs,
-downloads or bundles it), and runs only on your own Windows machine as a normal user, against a private network of at
+**About `active`.** The steps are in the README under [Turn on scanning](../README.md#turn-on-scanning). Scanning
+needs Nmap, which you install yourself (the application never installs, downloads or bundles it), and runs only on your own Windows machine as a normal user, against a private network of at
 most 256 addresses that this computer is attached to. `NETWORK_SCAN_ALLOWED_RANGES` (a comma-separated list of private
 CIDR ranges) replaces that rule when you set it; a bad value stops the application starting. Run the application as a
 single process, with `--no-proxy-headers`, and do not set `FORWARDED_ALLOW_IPS` (`--workers` and `--reload` are not

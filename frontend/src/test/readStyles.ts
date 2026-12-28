@@ -9,6 +9,7 @@ export const STYLE_FILES = [
   "queue.css",
   "detail.css",
   "form.css",
+  "console.css",
 ] as const;
 
 /**

@@ -34,6 +34,11 @@ body:has(.detail-layout) {
   min-width: 0;
 }
 
+/* The section list is in the side rail: the content takes the whole width. */
+.detail-layout:not(:has(.section-rail)) {
+  display: block;
+}
+
 .section-rail {
   position: sticky;
   top: calc(var(--stick-h, 3rem) + 1rem);
@@ -167,8 +172,8 @@ body:has(.detail-layout) {
   position: relative;
   margin: 1.5rem 0 0;
   padding: 1.125rem 1rem 0.875rem;
-  border: 1px solid var(--border-strong);
-  border-radius: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   background: var(--surface);
 }
 
@@ -257,8 +262,8 @@ body:has(.detail-layout) {
   position: relative;
   margin-top: 1.75rem;
   padding: 1.25rem 1rem 1rem;
-  border: 1px solid var(--border-strong);
-  border-radius: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
 
 .detail-content .page-section > h3,

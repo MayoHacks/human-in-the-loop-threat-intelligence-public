@@ -43,7 +43,7 @@ export interface ScanAttemptsResponse { attempts: ScanAttempt[] }
 export interface ScanStartRequest { profile: ScanProfile; target: string; attested: true }
 
 const ERROR_WORDS: Readonly<Record<string, string>> = {
-  scan_disabled: "Scanning is off. Start the server with NETWORK_DISCOVERY_MODE=active to turn it on",
+  scan_disabled: "Scanning is off. Start the server with NETWORK_DISCOVERY_MODE=active to turn it on. Steps are in the README under “Turn on scanning”.",
   peer_not_loopback: "Scan unavailable. Open this machine's own dashboard.",
   host_not_local: "Scan unavailable. Open this machine's own dashboard.",
   origin_not_allowed: "Scan unavailable. Open this machine's own dashboard.",

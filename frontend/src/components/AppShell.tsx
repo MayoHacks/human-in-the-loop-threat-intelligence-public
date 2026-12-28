@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { Outlet, useLocation } from "react-router";
+import { Link, Outlet, useLocation } from "react-router";
 
+import { isDataMode } from "../api/networkMode";
+import { usePointerLight } from "../hooks/usePointerLight";
+import { RailSlotContext } from "../hooks/useRailSlot";
+import { useScanStatus } from "../hooks/useScanStatus";
 import { SafetyBanner } from "./SafetyBanner";
 import { ThemeControl } from "./ThemeControl";
 import { ActiveScanLabel } from "./scan/ActiveScanLabel";
@@ -8,9 +12,17 @@ import { ActiveScanLabel } from "./scan/ActiveScanLabel";
 /** Scroll distance (px) after which the sticky header condenses. */
 const CONDENSE_AFTER_PX = 8;
 
+/** `page` for the view itself, `true` for a view inside that section. */
+function currentIn(path: string, section: string, inside: string): "page" | "true" | undefined {
+  if (path === section) return "page";
+  return path.startsWith(inside) ? "true" : undefined;
+}
+
 /**
  * Folds in the persistent header chrome (safety banner + app header with the theme control) and
- * the routed page content (`<Outlet/>`). Present on every route, including 404. A separate
+ * the routed page content (`<Outlet/>`). Present on every route, including 404. Below the header
+ * the side rail holds the two sections and whatever the page adds to it (`RailContent`). The
+ * network link follows the same rule as the queue page's label: none while discovery is off. A separate
  * `AppHeader` component was considered and rejected as premature -- the header holds only a title
  * and the theme control.
  *
@@ -23,7 +35,11 @@ export function AppShell() {
   const shellRef = useRef<HTMLDivElement>(null);
   const [condensed, setCondensed] = useState(false);
   // The local network view is not synthetic data: it carries its own labels (ADR-0018 amendment).
-  const localNetwork = useLocation().pathname.startsWith("/network");
+  const path = useLocation().pathname;
+  const localNetwork = path.startsWith("/network");
+  const { mode } = useScanStatus();
+  const [railSlot, setRailSlot] = useState<HTMLDivElement | null>(null);
+  usePointerLight(shellRef);
 
   useEffect(() => {
     const shell = shellRef.current;
@@ -77,9 +93,28 @@ export function AppShell() {
         <ActiveScanLabel />
         <ThemeControl />
       </header>
-      <main id="main-content" className="app-main" tabIndex={-1}>
-        <Outlet />
-      </main>
+      <div className="app-body">
+        <aside className="side-rail" aria-label="Sidebar">
+          <div className="side-rail__inner">
+            <nav className="side-nav" aria-label="Primary">
+              <Link to="/" aria-current={currentIn(path, "/", "/assessments/")}>
+                Queue
+              </Link>
+              {isDataMode(mode ?? undefined) && (
+                <Link to="/network" aria-current={currentIn(path, "/network", "/network/")}>
+                  Network
+                </Link>
+              )}
+            </nav>
+            <div className="side-rail__slot" ref={setRailSlot} />
+          </div>
+        </aside>
+        <main id="main-content" className="app-main" tabIndex={-1}>
+          <RailSlotContext.Provider value={railSlot}>
+            <Outlet />
+          </RailSlotContext.Provider>
+        </main>
+      </div>
     </div>
   );
 }

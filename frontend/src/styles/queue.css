@@ -3,8 +3,8 @@
 
 .connection-status {
   border: 1px solid var(--border);
-  border-radius: 0.375rem;
-  padding: 1rem;
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
   background-color: var(--color-surface);
 }
 
@@ -13,7 +13,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.25rem 0.625rem;
-  border-radius: 999px;
+  border-radius: var(--radius);
   border: 1px solid var(--color-status-loading-border);
   background-color: var(--color-status-loading-bg);
   font-weight: 600;
@@ -39,19 +39,18 @@ body:has(.home-page) {
 .assessment-table-wrapper {
   overflow-x: auto;
   border: 1px solid var(--color-border);
-  border-radius: 0.375rem;
-  background-color: var(--color-surface);
+  border-radius: var(--radius);
 }
 
 .assessment-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9375rem;
+  font-size: 0.8125rem;
 }
 
 .assessment-table th,
 .assessment-table td {
-  padding: 0.625rem 0.875rem;
+  padding: 0.5rem 0.875rem;
   text-align: left;
   border-bottom: 1px solid var(--color-border);
   white-space: nowrap;
@@ -75,7 +74,8 @@ body:has(.home-page) {
 
 .assessment-table tbody tr:hover,
 .assessment-table tbody tr:focus-within {
-  background-color: var(--surface-2);
+  background-color: color-mix(in srgb, var(--surface-2) 70%, transparent);
+  box-shadow: inset 2px 0 0 var(--accent);
 }
 
 .assessment-table tbody td:first-child,
@@ -98,24 +98,20 @@ body:has(.home-page) {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
   gap: 0.75rem;
-  margin-bottom: 0.75rem;
+  margin: 1.25rem 0 0.75rem;
 }
 
 .counts-strip__group {
   display: flex;
   flex-wrap: wrap;
-  gap: 1px;
-  overflow: hidden;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  background: var(--border);
+  align-content: start;
+  gap: 0.5rem;
 }
 
 .counts-strip__title {
   flex: 1 0 100%;
   margin: 0;
-  padding: 0.375rem 0.75rem;
-  background: var(--surface-2);
+  color: var(--muted);
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   font-weight: 500;
@@ -126,28 +122,30 @@ body:has(.home-page) {
 .counts-strip__item {
   display: grid;
   flex: 1 1 6.5rem;
-  padding: 0.625rem 0.75rem;
-  background: var(--surface);
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--surface);
 }
 
 .counts-strip__item--tier-critical {
-  box-shadow: inset 3px 0 0 var(--crit-bd);
+  border-top: 2px solid var(--crit-bd);
 }
 
 .counts-strip__item--tier-high {
-  box-shadow: inset 3px 0 0 var(--high-bd);
+  border-top: 2px solid var(--high-bd);
 }
 
 .counts-strip__item--tier-moderate {
-  box-shadow: inset 3px 0 0 var(--mod-bd);
+  border-top: 2px solid var(--mod-bd);
 }
 
 .counts-strip__item--tier-low {
-  box-shadow: inset 3px 0 0 var(--low-bd);
+  border-top: 2px solid var(--low-bd);
 }
 
 .counts-strip__value {
-  font: 500 1.75rem/1.1 var(--font-mono);
+  font: 400 1.75rem/1.2 var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
@@ -226,6 +224,8 @@ body:has(.home-page) {
   color: inherit;
   font: inherit;
   font-weight: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
   text-align: left;
   cursor: pointer;
 }
@@ -300,7 +300,7 @@ body:has(.home-page) {
     display: grid;
     gap: 0;
     border: 1px solid var(--color-border);
-    border-radius: 0.375rem;
+    border-radius: var(--radius);
     background: var(--color-surface);
   }
 

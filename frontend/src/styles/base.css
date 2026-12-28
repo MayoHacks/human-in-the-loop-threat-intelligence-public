@@ -183,9 +183,7 @@ h2 {
 }
 
 @media print {
-  [data-enter-i],
-  .home-page > h2::before,
-  .assessment-detail__title-row::before {
+  [data-enter-i] {
     animation: none !important;
   }
 }

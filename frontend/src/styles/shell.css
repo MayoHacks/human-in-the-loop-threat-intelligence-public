@@ -1,5 +1,5 @@
-/* Shell: the safety banner, the frosted app header with the theme control, the main column, the
-   page-title band, and the skip link. Values: docs/phase-15/design-spec.md, section 4. */
+/* Shell: the safety banner, the app header with the theme control, the main column, the page
+   title, and the skip link. The side rail and the pointer light are in console.css. */
 
 .app-shell {
   min-height: 100vh;
@@ -38,8 +38,7 @@
   font-weight: 500;
 }
 
-/* Frosted header: the header color at 70% over what scrolls beneath, blurred, with a hairline.
-   Measured worst-case text contrast is above 5:1 in both themes (design-spec.md). */
+/* Header: solid, with a hairline. */
 .app-header {
   position: sticky;
   top: var(--banner-h, 0px);
@@ -50,16 +49,8 @@
   justify-content: space-between;
   gap: 0.75rem 1rem;
   padding: 0.75rem 1.5rem;
-  border-bottom: 1px solid var(--border-strong);
-  background-color: color-mix(in srgb, var(--header-bg) 70%, transparent);
-  -webkit-backdrop-filter: blur(7px);
-  backdrop-filter: blur(7px);
-}
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .app-header {
-    background-color: var(--header-bg);
-  }
+  border-bottom: 1px solid var(--border);
+  background-color: var(--header-bg);
 }
 
 @media (forced-colors: active) {
@@ -134,55 +125,29 @@
   /* The queue and detail styles widen this to the spec's 80rem for their own pages (15I, 15J). */
   max-width: var(--main-w, 60rem);
   width: 100%;
+  min-width: 0;
   margin: 0 auto;
 }
 
-/* Page-title band: the only place for texture (a faint dot grid and a faint accent gradient),
-   never on the sticky header and never behind reading text. The gradient is its own layer
-   (::before) that drifts slowly (decision log 16): 24 s per cycle, ease in and out, alternating,
-   low amplitude. It sits behind the title (isolation and z-index), is clipped by the band
-   (overflow), keeps the same 16% tint so the title's contrast bound is unchanged, and is static
-   under reduced motion (base.css turns every animation off). */
+/* Page title: flat, with a hairline under it. */
 .home-page > h2,
-.assessment-detail__title-row {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  padding: 1rem 1.25rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background-color: var(--surface);
-  background-image: radial-gradient(var(--border) 1px, transparent 1.3px);
-  background-size: 14px 14px;
+.assessment-detail__title-row,
+#network-heading,
+#topo-heading {
+  padding: 0 0 0.75rem;
+  border-bottom: 1px solid var(--border);
 }
 
-.home-page > h2::before,
-.assessment-detail__title-row::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 -8%;
-  pointer-events: none;
-  background: linear-gradient(
-    100deg,
-    transparent 30%,
-    color-mix(in srgb, var(--accent) 16%, transparent)
-  );
-  animation: title-band-drift 24s ease-in-out infinite alternate;
+.home-page > h2,
+#network-heading,
+#topo-heading {
+  margin: 0.5rem 0 1rem;
+  font-size: 1.75rem;
 }
 
-@keyframes title-band-drift {
-  from {
-    transform: translateX(-6%);
-  }
-  to {
-    transform: translateX(6%);
-  }
-}
-
-.home-page > h2 {
-  margin: 0.5rem 0 0.75rem;
-  font-size: 1.5rem;
+body:has(#network-heading),
+body:has(#topo-heading) {
+  --main-w: 80rem;
 }
 
 /* Phone: only the banner stays pinned; the header scrolls away to keep the page usable. */

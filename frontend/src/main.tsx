@@ -10,6 +10,7 @@ import "./styles/detail.css";
 import "./styles/form.css";
 import "./styles/topology.css";
 import "./styles/scan.css";
+import "./styles/console.css";
 
 const rootElement = document.getElementById("root");
 if (rootElement === null) {

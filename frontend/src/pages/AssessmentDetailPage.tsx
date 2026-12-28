@@ -19,6 +19,7 @@ import {
 import { FactCard } from "../components/FactCard";
 import { ReviewPacketSection } from "../components/ReviewPacketSection";
 import { SectionIndex } from "../components/SectionIndex";
+import { RailContent } from "../components/RailContent";
 import { SectionRail } from "../components/SectionRail";
 import { RiskTierBadge } from "../components/RiskTierBadge";
 import { ErrorState } from "../components/ErrorState";
@@ -392,7 +393,7 @@ export function AssessmentDetailPage() {
   return (
     <div className="detail-layout" ref={layoutRef}>
       {assessmentResult.status === "success" && assessmentResult.data !== null && (
-        <SectionRail sections={railSections} />
+        <RailContent>{() => <SectionRail sections={railSections} />}</RailContent>
       )}
       <div className="detail-content">
     <section aria-labelledby="detail-heading" className="assessment-detail">

@@ -1,5 +1,6 @@
 import type { AssessmentSummary, RiskTier } from "../api/assessments";
 import type { ReviewQueueState } from "../utils/queueView";
+import { RailContent } from "./RailContent";
 
 const RISK_TIERS: readonly RiskTier[] = ["critical", "high", "moderate", "low"];
 
@@ -46,20 +47,28 @@ export function QueueSummary({ assessments, reviewStates }: QueueSummaryProps) {
 
   return (
     <section className="counts-strip" aria-label="Queue summary">
-      <div className="counts-strip__group" role="group" aria-labelledby="counts-by-risk-title">
-        <h3 id="counts-by-risk-title" className="counts-strip__title">
-          By risk tier
-        </h3>
-        {RISK_TIERS.map((tier) => (
-          <div
-            key={tier}
-            className={`counts-strip__item counts-strip__item--tier-${tier}`}
-          >
-            <span className="counts-strip__value">{riskCounts[tier]}</span>
-            <span className="counts-strip__label">{titleCase(tier)}</span>
-          </div>
-        ))}
-      </div>
+      <RailContent>
+        {(inRail) => {
+          // The rail comes before the page title, so its caption is not a heading there.
+          const Title = inRail ? "p" : "h3";
+          return (
+            <div className="counts-strip__group counts-strip__group--risk" role="group" aria-labelledby="counts-by-risk-title">
+              <Title id="counts-by-risk-title" className="counts-strip__title">
+                By risk tier
+              </Title>
+              {RISK_TIERS.map((tier) => (
+                <div
+                  key={tier}
+                  className={`counts-strip__item counts-strip__item--tier-${tier}`}
+                >
+                  <span className="counts-strip__value">{riskCounts[tier]}</span>
+                  <span className="counts-strip__label">{titleCase(tier)}</span>
+                </div>
+              ))}
+            </div>
+          );
+        }}
+      </RailContent>
 
       <div className="counts-strip__group" role="group" aria-labelledby="counts-by-review-title">
         <h3 id="counts-by-review-title" className="counts-strip__title">

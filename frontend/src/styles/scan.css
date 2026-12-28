@@ -1,6 +1,6 @@
 .scan-panel {
-  border: 1px solid var(--border-strong);
-  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   padding: 1rem;
   margin-block: 1.5rem;
 }
@@ -25,7 +25,7 @@
   background: var(--surface);
   color: var(--text);
   border: 2px solid var(--border-strong);
-  border-radius: 0.5rem;
+  border-radius: var(--radius);
   padding: 1.5rem;
   width: min(100%, 42rem);
   max-height: calc(100dvh - 2rem);
@@ -46,12 +46,20 @@
 }
 .scan-actions { display: flex; gap: 1rem; justify-content: flex-end; }
 .scan-panel button, .scan-dialog button {
-  padding: 0.5rem 0.75rem;
+  padding: 0.5rem 0.875rem;
   min-height: 44px;
-  font: inherit;
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   cursor: pointer;
 }
-.scan-panel button:disabled, .scan-dialog button:disabled { cursor: default; }
+.scan-panel button:hover:not(:disabled), .scan-dialog button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.scan-panel button:disabled, .scan-dialog button:disabled { cursor: default; opacity: 0.6; }
 .scan-progress progress { width: min(100%, 24rem); }
 .expandable-list { margin-block: 1rem; }
 .expandable-list__controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-block: 0.75rem; }

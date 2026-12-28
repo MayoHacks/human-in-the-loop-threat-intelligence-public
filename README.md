@@ -72,6 +72,35 @@ one more import; nothing else in the application sends a packet. See [docs/local
 how to use it and what it never does, [ADR-0030](docs/adr/0030-define-phase-18-passive-network-asset-import-and-topology.md)
 for the decision.
 
+#### Turn on scanning
+
+Scan only a network you own or are authorized to assess. Scanning works on Windows, as a normal
+(non-administrator) user.
+
+1. Install [Nmap](https://nmap.org/download.html) yourself. The application never installs or downloads it.
+2. Stop the API if it is running (Ctrl+C in its terminal).
+3. Start it again in `active` mode. For the showcase API above, from the repository root in PowerShell:
+
+   ```powershell
+   $env:NETWORK_DISCOVERY_MODE = "active"
+   uv run uvicorn app.bootstrap.showcase:showcase_app_factory --factory --app-dir backend --host 127.0.0.1 --port 8000 --no-proxy-headers
+   ```
+
+   If you start the API another way, keep your own command. Set `NETWORK_DISCOVERY_MODE=active`, listen on
+   `127.0.0.1`, add `--no-proxy-headers`, run a single process (no `--workers` or `--reload`), and do not set
+   `FORWARDED_ALLOW_IPS`.
+
+4. Start the dashboard as above (`npm run dev` in `frontend`), open <http://127.0.0.1:5173>, go to
+   **Network**, and select **Scan my network**. It asks you to confirm before each scan.
+
+To stop scanning but keep your imports and the network views, stop the API, run
+`$env:NETWORK_DISCOVERY_MODE = "passive"`, and start it again.
+
+To turn the whole local network feature off, stop the API, run `Remove-Item Env:NETWORK_DISCOVERY_MODE`, and start
+it again. The **Network** page is then hidden and imports are refused. Your saved files stay on your computer.
+
+The limits on what can be scanned are in [docs/local-network-data.md](docs/local-network-data.md).
+
 ### Real public data (Phases 16 and 17)
 
 The assessment pipeline described below runs on synthetic data. Separately, the project can fetch three public

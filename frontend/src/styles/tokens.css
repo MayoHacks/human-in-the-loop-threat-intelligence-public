@@ -1,15 +1,15 @@
 /* Plain CSS only (ADR-0018 D18) -- no Tailwind, no CSS Modules, no
-   component framework. Professional, restrained, accessible, neutral
-   analyst-workbench look. No targeting/weapons/crosshair/map visual
+   component framework. The console look: cobalt on near-black, flat surfaces, thin borders
+   (docs/phase-15/console-redesign-brief.md). No targeting/weapons/crosshair/map visual
    treatment anywhere (ADR-0018 D16).
 
-   Tokens for two themes (docs/phase-15/design-spec.md, section 2). Light is the default when the
-   system states no preference; the system setting wins unless the visitor picked a theme with the
-   header control, which sets `data-theme` on <html> (see useTheme.ts). The dark values appear twice
-   on purpose, once under the media query (System) and once under `data-theme="dark"` (explicit):
-   src/styles/tokens.test.ts checks both blocks match and that every text and interface pair meets
-   4.5:1 and 3:1 in both themes. Tier colors are for risk tiers only; `--human` is for human-decision
-   elements only. */
+   Tokens for two themes. Light is the default when the system states no preference; the system
+   setting wins unless the visitor picked a theme with the header control, which sets `data-theme`
+   on <html> (see useTheme.ts). The dark values appear twice on purpose, once under the media query
+   (System) and once under `data-theme="dark"` (explicit): src/styles/tokens.test.ts checks both
+   blocks match and that every text and interface pair meets 4.5:1 and 3:1 in both themes, also
+   with the pointer light (`--glow`) over a panel. Tier colors are for risk tiers only; `--human`
+   is for human-decision elements only. */
 
 /* Fonts: self-hosted SIL OFL 1.1 files (license text beside each family under src/assets/fonts),
    same origin, never a CDN. */
@@ -55,22 +55,22 @@
 
 :root {
   color-scheme: light;
-  --bg: #f2f4f6;
+  --bg: #f4f6fb;
   --surface: #ffffff;
-  --surface-2: #e9edf1;
-  --border: #d3d9df;
-  --border-strong: #6e7782;
-  --text: #14181c;
-  --muted: #47505a;
-  --accent: #1d4fd7;
+  --surface-2: #e9edf6;
+  --border: #d5dbe8;
+  --border-strong: #667089;
+  --text: #0c1018;
+  --muted: #4a5468;
+  --accent: #1a56db;
   --accent-ink: #ffffff;
-  --accent-weak: #dfe8ff;
+  --accent-weak: #dde7ff;
   --focus: #1a3fa8;
-  --banner-bg: #e4e8ec;
-  --banner-border: #aab2bb;
-  --banner-text: #2a3138;
+  --banner-bg: #e9edf6;
+  --banner-border: #b4bdd0;
+  --banner-text: #262d3a;
   --header-bg: #ffffff;
-  --header-title: #14181c;
+  --header-title: #0c1018;
   --human: #5a36c9;
   --low-bg: #e3f4ea;
   --low-bd: #1f7a45;
@@ -84,27 +84,28 @@
   --crit-bg: #fde7e6;
   --crit-bd: #b3261e;
   --crit-tx: #8f1d17;
+  --glow: 9%;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --bg: #111315;
-    --surface: #181b1e;
-    --surface-2: #20242a;
-    --border: #2d3238;
-    --border-strong: #7a828d;
-    --text: #e9ebee;
-    --muted: #a4abb4;
-    --accent: #6c9bff;
-    --accent-ink: #0a0f1f;
-    --accent-weak: #16244a;
-    --focus: #a9c4ff;
-    --banner-bg: #0b0d0f;
-    --banner-border: #2d3238;
-    --banner-text: #c6cbd2;
-    --header-bg: #14171a;
-    --header-title: #e9ebee;
+    --bg: #06070a;
+    --surface: #0f1218;
+    --surface-2: #161b24;
+    --border: #232936;
+    --border-strong: #6b7487;
+    --text: #f0f2f7;
+    --muted: #98a1b3;
+    --accent: #4f8cff;
+    --accent-ink: #04060c;
+    --accent-weak: #0f2350;
+    --focus: #9dbcff;
+    --banner-bg: #06070a;
+    --banner-border: #232936;
+    --banner-text: #c3cad8;
+    --header-bg: #06070a;
+    --header-title: #f0f2f7;
     --human: #c9b0ff;
     --low-bg: #10291b;
     --low-bd: #3fae6a;
@@ -118,27 +119,28 @@
     --crit-bg: #35120f;
     --crit-bd: #ef5b52;
     --crit-tx: #ff9d96;
+    --glow: 14%;
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #111315;
-  --surface: #181b1e;
-  --surface-2: #20242a;
-  --border: #2d3238;
-  --border-strong: #7a828d;
-  --text: #e9ebee;
-  --muted: #a4abb4;
-  --accent: #6c9bff;
-  --accent-ink: #0a0f1f;
-  --accent-weak: #16244a;
-  --focus: #a9c4ff;
-  --banner-bg: #0b0d0f;
-  --banner-border: #2d3238;
-  --banner-text: #c6cbd2;
-  --header-bg: #14171a;
-  --header-title: #e9ebee;
+  --bg: #06070a;
+  --surface: #0f1218;
+  --surface-2: #161b24;
+  --border: #232936;
+  --border-strong: #6b7487;
+  --text: #f0f2f7;
+  --muted: #98a1b3;
+  --accent: #4f8cff;
+  --accent-ink: #04060c;
+  --accent-weak: #0f2350;
+  --focus: #9dbcff;
+  --banner-bg: #06070a;
+  --banner-border: #232936;
+  --banner-text: #c3cad8;
+  --header-bg: #06070a;
+  --header-title: #f0f2f7;
   --human: #c9b0ff;
   --low-bg: #10291b;
   --low-bd: #3fae6a;
@@ -152,26 +154,27 @@
   --crit-bg: #35120f;
   --crit-bd: #ef5b52;
   --crit-tx: #ff9d96;
+  --glow: 14%;
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #f2f4f6;
+  --bg: #f4f6fb;
   --surface: #ffffff;
-  --surface-2: #e9edf1;
-  --border: #d3d9df;
-  --border-strong: #6e7782;
-  --text: #14181c;
-  --muted: #47505a;
-  --accent: #1d4fd7;
+  --surface-2: #e9edf6;
+  --border: #d5dbe8;
+  --border-strong: #667089;
+  --text: #0c1018;
+  --muted: #4a5468;
+  --accent: #1a56db;
   --accent-ink: #ffffff;
-  --accent-weak: #dfe8ff;
+  --accent-weak: #dde7ff;
   --focus: #1a3fa8;
-  --banner-bg: #e4e8ec;
-  --banner-border: #aab2bb;
-  --banner-text: #2a3138;
+  --banner-bg: #e9edf6;
+  --banner-border: #b4bdd0;
+  --banner-text: #262d3a;
   --header-bg: #ffffff;
-  --header-title: #14181c;
+  --header-title: #0c1018;
   --human: #5a36c9;
   --low-bg: #e3f4ea;
   --low-bd: #1f7a45;
@@ -185,6 +188,7 @@
   --crit-bg: #fde7e6;
   --crit-bd: #b3261e;
   --crit-tx: #8f1d17;
+  --glow: 9%;
 }
 
 :root {
@@ -194,8 +198,8 @@
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
   --t-fast: 150ms;
   --t-med: 250ms;
-  --radius: 0.25rem;
-  --radius-sm: 0.1875rem;
+  --radius: 0.125rem;
+  --radius-sm: 0.125rem;
   --radius-badge: 0.125rem;
 }
 

@@ -73,6 +73,9 @@ const PAIRS: ReadonlyArray<readonly [string, string, string, number]> = [
   ["control border on page", "border-strong", "bg", 3],
   ["control border on panel", "border-strong", "surface", 3],
   ["human-decision rule on panel", "human", "surface", 3],
+  ["low tier name in the side rail", "low-tx", "surface", 4.5],
+  ["moderate tier name in the side rail", "mod-tx", "surface", 4.5],
+  ["high tier name in the side rail", "high-tx", "surface", 4.5],
 ];
 
 const TOKEN_NAMES = [
@@ -82,6 +85,15 @@ const TOKEN_NAMES = [
   "low-bg", "low-bd", "low-tx", "mod-bg", "mod-bd", "mod-tx",
   "high-bg", "high-bd", "high-tx", "crit-bg", "crit-bd", "crit-tx",
 ];
+
+/** The color a text sits on when the pointer light is strongest over a panel. */
+function lit(accent: string, surface: string, strength: number): string {
+  const part = (hex: string, i: number) => parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16);
+  return `#${[0, 1, 2]
+    .map((i) => Math.round(part(accent, i) * strength + part(surface, i) * (1 - strength)))
+    .map((value) => value.toString(16).padStart(2, "0"))
+    .join("")}`;
+}
 
 async function themes() {
   const css = await readFile("src/styles/tokens.css", "utf8");
@@ -124,4 +136,19 @@ describe("theme tokens", () => {
       }
     },
   );
+
+  test.each(["light", "dark"] as const)("text stays readable under the pointer light in the %s theme", async (name) => {
+    const all = await themes();
+    const tokens = name === "light" ? all.light : all.explicitDark;
+    const strength = parseFloat(tokens["glow"] ?? "") / 100;
+    expect(strength).toBeGreaterThan(0);
+
+    for (const surface of ["surface", "bg"] as const) {
+      const background = lit(tokens["accent"] ?? "", tokens[surface] ?? "", strength);
+      for (const foreground of ["text", "muted", "accent", "human", "low-tx", "mod-tx", "high-tx", "crit-tx"]) {
+        const value = ratio(tokens[foreground] ?? "", background);
+        expect(value, `${name}: ${foreground} on lit ${surface}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
 });
