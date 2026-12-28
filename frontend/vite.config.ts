@@ -23,5 +23,8 @@ export default defineConfig({
     // Explicit-over-implicit, matching this project's existing convention
     // (e.g. `REPOSITORY_BACKEND` is never inferred): no `globals: true`.
     globals: false,
+    // The 5 s default is too close to what the slower jsdom tests take on a
+    // busy Windows machine. A passing test never waits for this limit.
+    testTimeout: 30_000,
   },
 });

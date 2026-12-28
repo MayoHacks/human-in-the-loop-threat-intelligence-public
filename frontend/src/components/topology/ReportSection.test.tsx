@@ -144,7 +144,8 @@ describe("ReportSection", () => {
     });
     expect(await screen.findByText(/report saved on this machine/i)).toBeInTheDocument();
     expect(screen.queryByRole("form")).toBeNull();
-    expect(screen.getByRole("button", { name: "Create report" })).toHaveFocus();
+    // Focus moves in an effect, which can run just after the message appears.
+    await waitFor(() => expect(screen.getByRole("button", { name: "Create report" })).toHaveFocus());
     expect(await screen.findByRole("list", { name: /saved reports on this device/i })).toBeInTheDocument();
     expect(listNetworkReports).toHaveBeenCalledTimes(2);
   });
@@ -408,6 +409,7 @@ describe("ReportSection while a save is pending", () => {
     expect(screen.getByRole("checkbox", { name: "Deviation from baseline" })).toBeEnabled();
     expect(screen.getByRole("textbox", { name: /note/i })).not.toHaveAttribute("readonly");
     expect(screen.getByRole("textbox", { name: /note/i })).toHaveValue("keep");
-    expect(screen.getByRole("checkbox", { name: "Deviation from baseline" })).toHaveFocus();
+    // Focus moves in an effect, which can run just after the alert appears.
+    await waitFor(() => expect(screen.getByRole("checkbox", { name: "Deviation from baseline" })).toHaveFocus());
   });
 });

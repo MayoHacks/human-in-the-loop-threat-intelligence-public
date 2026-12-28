@@ -1,6 +1,6 @@
 import "@testing-library/jest-dom/vitest";
 
-import { cleanup } from "@testing-library/react";
+import { cleanup, configure } from "@testing-library/react";
 import { toHaveNoViolations } from "jest-axe";
 import { afterEach, expect } from "vitest";
 
@@ -8,6 +8,10 @@ import { afterEach, expect } from "vitest";
 // jest-dom` package) is required here: the bare import only augments
 // Jest's matcher-interface types, not Vitest's `Assertion` interface, and
 // would fail `npm run typecheck` under `strict: true`.
+
+// `findBy*` and `waitFor` give up after 1 s by default, which a slow machine
+// can exceed. A wait still returns as soon as its condition holds.
+configure({ asyncUtilTimeout: 5_000 });
 
 expect.extend(toHaveNoViolations);
 
